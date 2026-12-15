@@ -15,9 +15,9 @@ local MASK_CIRCLE = "Interface\\CHARACTERFRAME\\TempPortraitAlphaMask"
 local WHITE_TEX = "Interface\\Buttons\\WHITE8X8"
 
 local SLIDER_BAR_HEIGHT = 34
-local MARGIN_LEFT = 62
+local MARGIN_LEFT = 84
 local MARGIN_RIGHT = 22
-local MARGIN_TOP = SLIDER_BAR_HEIGHT + 24
+local MARGIN_TOP = SLIDER_BAR_HEIGHT + 10
 local MARGIN_BOTTOM = 42
 local FREE_STRIP_HEIGHT = 28
 
@@ -94,7 +94,7 @@ end
 local function format_tick(val, step)
     if math_abs(val) >= 10000 then
         return string.format("%.1fk", val / 1000)
-    elseif step >= 1 then
+    elseif step >= 1 and math_abs(step - math_floor(step + 0.5)) < 1e-6 then
         return string.format("%.0f", val)
     elseif step >= 0.1 then
         return string.format("%.1f", val)
@@ -442,7 +442,11 @@ function Plot.Create(parent, on_hover_change, on_weight_change)
 
     -- Axis titles
     local y_title = widget:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
-    y_title:SetPoint("BOTTOMLEFT", area, "TOPLEFT", 0, 5)
+    y_title:SetPoint("CENTER", area, "LEFT", -58, 0)
+    y_title:SetWidth(50)
+    y_title:SetJustifyH("CENTER")
+    y_title:SetJustifyV("MIDDLE")
+    y_title:SetWordWrap(true)
     y_title:SetTextColor(0.82, 0.88, 0.96)
     widget.y_title = y_title
 
@@ -726,7 +730,7 @@ function Plot.Create(parent, on_hover_change, on_weight_change)
         self.reset_btn.tooltip_text = string.format("Reset priority to 50%% %s / 50%% %s.", tab.x_short, tab.y_short)
 
         self.x_title:SetText(tab.x_label)
-        self.y_title:SetText(tab.y_label)
+        self.y_title:SetText(tab.y_label:gsub(" ", "\n"))
 
         local w = area:GetWidth()
         local h = area:GetHeight()
