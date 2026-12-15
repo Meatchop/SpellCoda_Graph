@@ -5,6 +5,7 @@
 ## Author: Meatchop
 ## Version: 1.0.0
 ## Dependencies: SpellCoda
+## X-Curse-Project-ID: 1876319
 ## IconTexture: Interface\Icons\Spell_Arcane_MindMastery
 ## AddonCompartmentFunc: SpellCodaGraph_OnAddonCompartmentClick
 ## AddonCompartmentFuncOnEnter: SpellCodaGraph_OnAddonCompartmentEnter
