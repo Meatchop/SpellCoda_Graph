@@ -1,0 +1,18 @@
+## Interface: 11509, 20506, 16001
+## AllowLoadGameType: vanilla, tbc, camelot
+## Title: SpellCoda Graph
+## Notes: Interactive HPS/HPM, DPS/DPM, DPR, and DPE spell efficiency scatter plot extension for SpellCoda.
+## Author: Meatchop
+## Version: 1.0.0
+## Dependencies: SpellCoda
+## IconTexture: Interface\Icons\Spell_Arcane_MindMastery
+## AddonCompartmentFunc: SpellCodaGraph_OnAddonCompartmentClick
+## AddonCompartmentFuncOnEnter: SpellCodaGraph_OnAddonCompartmentEnter
+## AddonCompartmentFuncOnLeave: SpellCodaGraph_OnAddonCompartmentLeave
+## SavedVariablesPerCharacter: SpellCodaGraphDB
+
+config.lua
+data.lua
+plot.lua
+ui.lua
+core.lua

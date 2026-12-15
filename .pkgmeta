@@ -1,0 +1,10 @@
+package-as: SpellCoda_Graph
+
+required-dependencies:
+  - spellcoda
+
+ignore:
+  - .github
+  - .gitignore
+  - .pkgmeta
+  - README.md
